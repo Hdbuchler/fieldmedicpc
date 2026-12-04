@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Medic PC — Gaming PC Tuning &amp; Data Recovery</title>
+<meta name="description" content="Competitive PC tuning and data recovery in Irving &amp; DFW. Settings that stay fixed, drive monitoring that warns you early, flat pricing, no fix no charge. Done remotely, anywhere.">
+<style>
+  :root{
+    --bg:#0E1116; --bg2:#121820; --panel:#171C24; --panel2:#1C222C; --line:#1F2733;
+    --text:#F8FAFC; --muted:#94A3B8;
+    --neon:#22D3EE; --neon2:#22D3EE; --win:#34D399; --amber:#F59E0B;
+    --bronze:#CD7F32; --silver:#B8C4D4; --gold:#F59E0B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);
+       font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  a{text-decoration:none;color:inherit}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:88px 0 64px;text-align:center;overflow:hidden;
+        background:radial-gradient(900px 420px at 50% -8%, rgba(0,229,255,.16), transparent 62%),
+                   radial-gradient(700px 380px at 82% 18%, rgba(52,211,153,.10), transparent 60%),
+                   var(--bg)}
+  .grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+  .hero > .wrap{position:relative;z-index:1}
+  .kicker{display:inline-block;border:1px solid rgba(0,229,255,.38);background:rgba(0,229,255,.07);
+          color:var(--neon);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+          padding:7px 16px;border-radius:999px;margin-bottom:22px}
+  .logo{width:72px;height:72px;display:block;margin:0 auto 18px}
+  .brandrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .brand{font-size:clamp(34px,8vw,66px);font-weight:900;letter-spacing:-.035em;line-height:1.03}
+  .brand .accent{color:var(--win)}
+  .tag{color:var(--muted);margin-top:16px;font-size:clamp(16px,2.7vw,21px);max-width:620px;margin-left:auto;margin-right:auto}
+  .promise{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+  .promise span{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:999px;
+                padding:8px 16px;font-size:13.5px}
+  .promise b{color:var(--win)}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-block;font-weight:750;padding:15px 32px;border-radius:11px;font-size:16.5px;
+       border:1px solid transparent;transition:transform .12s ease,filter .12s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:var(--neon);color:#06181c}
+  .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:66px 0;border-top:1px solid var(--line)}
+  .sec-head{text-align:center;margin-bottom:38px}
+  h2{font-size:clamp(25px,4.4vw,36px);font-weight:850;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin-top:9px;font-size:16.5px}
+
+  /* ---------- TIERS ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px;align-items:start}
+  .tier{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));
+        border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;
+        transition:transform .15s ease,border-color .15s ease}
+  .tier:hover{transform:translateY(-4px)}
+  .tier.bronze:hover{border-color:var(--bronze)}
+  .tier.silver:hover{border-color:var(--silver)}
+  .tier.gold{border-color:rgba(255,200,61,.5);box-shadow:0 0 34px rgba(255,200,61,.1)}
+  .tier.gold:hover{border-color:var(--gold)}
+  .rank{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:850;margin-bottom:12px}
+  .bronze .rank{color:var(--bronze)} .silver .rank{color:var(--silver)} .gold .rank{color:var(--gold)}
+  .price{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;
+         font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+  .price small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .lead{color:var(--muted);margin:12px 0 18px;min-height:46px;font-size:15px}
+  .tier ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;flex:1;margin-bottom:22px}
+  .tier li{padding-left:24px;position:relative;color:#cfd8e3}
+  .tier li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;
+                   transform:rotate(45deg);background:var(--neon);border-radius:1px}
+  .gold li::before{background:var(--gold)}
+  .flag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+        background:var(--gold);color:#1a1205;font-size:10.5px;
+        font-weight:900;letter-spacing:.14em;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .pick{display:block;text-align:center;padding:13px;border-radius:10px;font-weight:750;font-size:15px;
+        border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text)}
+  .pick:hover{background:rgba(255,255,255,.09)}
+  .gold .pick{background:var(--gold);color:#1a1205;border-color:transparent}
+
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .why-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px}
+  .why-card .ico{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;
+                 color:var(--win);margin-bottom:10px}
+  .why-card h4{font-size:17px;margin-bottom:8px}
+  .why-card p{color:var(--muted);font-size:14.5px}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);
+        border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;margin-top:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);
+       border-radius:14px;overflow:hidden;margin-top:26px}
+  .vs > div{padding:26px}
+  .vs .them{background:rgba(255,255,255,.02)}
+  .vs .us{background:linear-gradient(180deg,rgba(0,229,255,.07),rgba(0,229,255,.02));
+          border-left:1px solid var(--line)}
+  .vs h4{font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:16px;font-weight:800}
+  .vs .them h4{color:var(--muted)}
+  .vs .us h4{color:var(--acc)}
+  .vs ul{list-style:none}
+  .vs li{padding:9px 0 9px 24px;position:relative;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .vs .them li::before{content:"\2715";position:absolute;left:0;color:#64748b;font-weight:700}
+  .vs .us li::before{content:"\2713";position:absolute;left:0;color:var(--win);font-weight:700}
+  .vs .us li{color:var(--text)}
+  .proof{margin-top:22px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;
+         background:var(--panel);font-size:14.5px;color:var(--muted);line-height:1.6}
+  .proof strong{color:var(--text)}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}.vs .us{border-left:none;border-top:1px solid var(--line)}}
+
+  /* ---------- NOTE ---------- */
+  .note{background:var(--panel2);border-left:3px solid var(--neon);border-radius:0 12px 12px 0;
+        padding:20px 24px;color:var(--muted);margin-top:26px;font-size:15px}
+  .note strong{color:var(--text)}
+  .note.safe{border-left-color:var(--win)}
+
+  /* ---------- PRICE ROWS ---------- */
+  .rows{display:flex;flex-direction:column;gap:11px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:16px;
+       background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px 23px;flex-wrap:wrap;
+       transition:border-color .15s ease}
+  .row:hover{border-color:rgba(0,229,255,.4)}
+  .row .n{font-weight:700;font-size:16px}
+  .row .d{color:var(--muted);font-size:14px;width:100%;order:3;margin-top:5px}
+  .row .p{font-size:25px;font-weight:800;white-space:nowrap;color:var(--neon);
+          font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+  .row .p small{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* ---------- STEPS ---------- */
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;counter-reset:s}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:block;
+                font-size:26px;font-weight:900;color:var(--neon);opacity:.55;margin-bottom:10px;letter-spacing:-.02em}
+  .step h4{font-size:16.5px;margin-bottom:7px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* ---------- CONTACT ---------- */
+  footer{padding:70px 0 86px;text-align:center;
+         background:radial-gradient(760px 340px at 50% 118%, rgba(52,211,153,.13), transparent 62%)}
+  .contact{font-size:clamp(20px,3.6vw,28px);font-weight:800;margin:16px 0 4px;color:var(--neon)}
+  .pays{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .pay{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 20px;
+       font-size:14px;font-weight:650;color:var(--muted)}
+  .pay:hover{border-color:var(--neon);color:var(--text)}
+  .fine{color:var(--muted);font-size:13px;margin-top:30px;line-height:1.9}
+
+.caught{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.caught-row{display:flex;gap:18px;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.caught-row:last-child{border-bottom:0}
+.caught-row .lbl{min-width:190px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.caught-row .val{font-size:16px;font-weight:600}
+.caught .ok{color:#8aa0b2}
+.caught .bad{color:#f87171}
+.caught .warn{color:#fbbf24}
+.caught-note{margin-top:20px;color:var(--dim);font-size:15.5px;line-height:1.72;max-width:760px}
+.caught-note strong{color:var(--text)}
+.qa{border-top:1px solid var(--line);padding:20px 0}
+.qa:first-of-type{border-top:0}
+.qa .q{font-weight:650;font-size:16.5px;margin-bottom:8px;color:var(--text)}
+.qa .a{color:var(--dim);font-size:15.5px;line-height:1.72;max-width:780px}
+.qa .a strong{color:var(--text)}
+
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(286px,1fr));gap:16px}
+.ev-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+ padding:20px 21px;display:flex;flex-direction:column;gap:9px}
+.ev-card.urgent{border-color:rgba(245,158,11,.42);background:linear-gradient(180deg,rgba(245,158,11,.06),var(--panel))}
+.ev-card.feature{border-color:rgba(34,211,238,.4);background:linear-gradient(180deg,rgba(34,211,238,.06),var(--panel));grid-column:1/-1}
+.ev-top{display:flex;align-items:center;gap:10px}
+.ev-ico{font-size:19px;line-height:1}
+.ev-name{font-weight:700;font-size:16.5px;color:var(--text)}
+.ev-card p{color:var(--muted);font-size:14.6px;line-height:1.66;margin:0;flex:1}
+.ev-card p strong{color:var(--text)}
+.ev-price{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--win);
+ text-transform:uppercase;margin-top:2px}
+.ev-card.urgent .ev-price{color:var(--amber)}
+.ev-card.feature .ev-price{color:var(--neon)}
+.ev-fine{font-size:13.4px;color:#7E8EA0;line-height:1.6;margin-top:2px}
+.ev-foot{margin-top:22px;color:var(--muted);font-size:15px;line-height:1.72;max-width:720px}
+.ev-foot strong{color:var(--text)}
+</style>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://hdbuchler.github.io/fieldmedicpc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Field Medic PC">
+  <meta property="og:url" content="https://hdbuchler.github.io/fieldmedicpc/">
+  <meta property="og:title" content="Field Medic PC &mdash; Gaming PC tuning &amp; data recovery">
+  <meta property="og:description" content="Gaming PCs that stay fast. Data recovered from drives everyone else gave up on. Irving &amp; DFW, and remote anywhere. Free diagnosis &mdash; if I can't fix it, you don't pay.">
+  <meta property="og:image" content="https://hdbuchler.github.io/fieldmedicpc/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Field Medic PC - gaming PC tuning and data recovery, Irving and DFW">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Field Medic PC &mdash; Gaming PC tuning &amp; data recovery">
+  <meta name="twitter:description" content="Gaming PCs that stay fast. Data recovered from drives everyone else gave up on. Free diagnosis.">
+  <meta name="twitter:image" content="https://hdbuchler.github.io/fieldmedicpc/og-image.png">
+  <meta name="theme-color" content="#0b0f14">
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <span class="kicker">Remote · Anywhere · Free Diagnosis</span>
+    <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Field Medic PC">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#171C24" stroke="#22D3EE" stroke-width="1.5"/>
+  <rect x="29" y="14" width="6" height="36" rx="3" fill="#22D3EE"/>
+  <path d="M9 32 L15 32 L18 20 L21 42 L24 32 L55 32"
+        stroke="#22D3EE" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 32 L18 20 L21 42 L24 32"
+        stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+    <h1 class="brand">Field Medic<span class="accent"> PC</span></h1>
+    <p class="tag">Fixed once. Watched after. No fix, no charge.<br>
+       <span style="font-size:.88em">Competitive PC tuning that holds — and data recovery when a drive starts dying.</span></p>
+    <div class="promise">
+      <span><b>✓</b> Free diagnosis</span>
+      <span><b>✓</b> Flat pricing, no hourly surprises</span>
+      <span><b>✓</b> No fix, no charge</span>
+      <span><b>✓</b> Anti-cheat safe</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-main" href="#tiers">Tune my PC</a>
+      <a class="btn btn-ghost" href="#recovery">Recover my files</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TIERS ============ -->
+<section id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Gaming PC tuning</h2>
+      <p class="sub">Frame drops, stutter, input lag. It's almost always settings — not your hardware.<br><span style="color:var(--win)">Message me Saturday night and I'll answer — that's when you actually need it.</span></p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier bronze">
+        <div class="rank">Bronze</div>
+        <div class="price">$69</div>
+        <p class="lead">I look, and tell you exactly what's wrong.</p>
+        <ul>
+          <li>Full remote audit of your system</li>
+          <li>Written report of every issue found</li>
+          <li>What each one is costing you in FPS</li>
+          <li>Step-by-step fixes you apply yourself</li>
+        </ul>
+        <a class="pick" href="#contact">Start with Bronze</a>
+      </div>
+
+      <div class="tier silver">
+        <div class="rank">Silver</div>
+        <div class="price">$99</div>
+        <p class="lead">I fix it for you, while you watch.</p>
+        <ul>
+          <li>Everything in Bronze</li>
+          <li>Every fix applied remotely by me</li>
+          <li>GPU, Windows, power &amp; network tuning</li>
+          <li>Game settings tuned for competitive play</li>
+          <li>Before &amp; after FPS measured</li>
+        </ul>
+        <a class="pick" href="#contact">Start with Silver</a>
+      </div>
+
+      <div class="tier gold">
+        <span class="flag">MOST POPULAR</span>
+        <div class="rank">Gold</div>
+        <div class="price">$199</div>
+        <p class="lead">I fix it — and it <em>stays</em> fixed.</p>
+        <ul>
+          <li>Everything in Silver</li>
+          <li>Auto-tuning watchdog installed</li>
+          <li>Settings restored every time a game overwrites them</li>
+          <li>Game priority raised automatically on launch</li>
+          <li>Windows Update held off during matches</li>
+          <li>Watchdog reports problems to me — I can spot a fault before you do</li>
+          <li>3 months of check-ins included</li>
+        </ul>
+        <a class="pick" href="#contact">Start with Gold</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Why Gold exists:</strong> games overwrite their own settings constantly. Most shops tune your
+      PC once and take your money. The watchdog puts your settings back <em>every single launch</em>, pauses
+      Windows Update mid-match, and keeps your game at top priority.
+    </div>
+
+    <div class="note safe">
+      <strong>Anti-cheat safe, guaranteed.</strong> Everything I touch is at the Windows level — settings,
+      drivers, background processes, your own config files. I never modify game files, never inject anything,
+      never touch game memory. <strong>Your account is never at risk.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOVERY ============ -->
+<section id="recovery">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Data recovery &amp; repair</h2>
+      <p class="sub">Drive clicking, files gone, PC won't boot? Stop using it and message me.</p>
+    </div>
+
+    <div class="rows">
+      <div class="row">
+        <span class="n">Diagnosis</span><span class="p">Free</span>
+        <span class="d">I tell you what's wrong and the exact price before you commit to anything.</span>
+      </div>
+      <div class="row">
+        <span class="n">Data recovery — drive still readable</span><span class="p">$249</span>
+        <span class="d">Deleted files, corrupted partitions, drives that won't mount.</span>
+      </div>
+      <div class="row">
+        <span class="n">Data recovery — failing drive</span><span class="p">$449</span>
+        <span class="d">Patient sector-by-sector imaging, then recovery from the image. Your original drive is never written to.</span>
+      </div>
+      <div class="row">
+        <span class="n">Virus &amp; malware removal</span><span class="p">$99</span>
+        <span class="d">Full clean-up and hardening so it doesn't come straight back.</span>
+      </div>
+      <div class="row">
+        <span class="n">Slow PC tune-up</span><span class="p">$79</span>
+        <span class="d">Startup, background processes, drivers, storage health.</span>
+      </div>
+      <div class="row">
+        <span class="n">Windows reinstall</span><span class="p">$129</span>
+        <span class="d">Clean install with drivers and essentials. Data backup quoted separately.</span>
+      </div>
+      <div class="row">
+        <span class="n">Secure Boot / TPM fix — game won't let you play</span><span class="p">$79</span>
+        <span class="d">Call of Duty, Battlefield 6 and Valorant now refuse to run without Secure Boot and TPM 2.0. I check your PC is safe to change first, then walk you through it on a call.</span>
+      </div>
+      <div class="row">
+        <span class="n">Home watch &mdash; I warn you before your drive dies</span><span class="p">$19<small>/mo</small></span>
+        <span class="d">For anyone with photos they can't replace. I watch your drive health, temperatures and backups, and message you the moment something changes. No gaming required, nothing to learn, cancel anytime.</span>
+      </div>
+      <div class="row">
+        <span class="n">Monthly care plan</span><span class="p">$39<small>/mo</small></span>
+        <span class="d">Ongoing monitoring, monthly health check, and up to an hour of remote work.</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>If your drive is making noise, stop using that computer now.</strong> Every minute a failing
+      drive runs, more of it goes. The sooner it's imaged, the more comes back.
+      <br><br>
+      <strong>If it needs a cleanroom,</strong> I'll tell you straight and point you to a specialist —
+      and I won't charge you a cent for finding that out.
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY FASTER ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why I'm faster than a shop</h2>
+      <p class="sub">And why you're not waiting until Monday.</p>
+    </div>
+
+    <div class="why">
+      <div class="why-card">
+        <div class="ico">Always reachable</div>
+        <h4>I answer nights and weekends</h4>
+        <p>My phone is tied into a system that runs 24/7, so a message reaches me wherever I am.
+           Drives don't fail at 10am on a Tuesday, and frames don't tank on a schedule.</p>
+      </div>
+      <div class="why-card">
+        <div class="ico">Fast diagnosis</div>
+        <h4>Minutes, not days</h4>
+        <p>I use AI tooling to read logs, event histories and drive health far faster than
+           anyone can by hand — so you get a straight answer in the first session, not next week.</p>
+      </div>
+      <div class="why-card">
+        <div class="ico">Human verified</div>
+        <h4>I check everything before I touch your data</h4>
+        <p>AI gets things wrong. I verify every diagnosis myself before acting on it, and I'll
+           tell you plainly when I'm not certain. Nothing is changed without your say-so.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <span class="live"><span class="dot"></span> Typical reply time: under an hour, most evenings</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAYS FIXED ============ -->
+<section id="stays">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Most tune-ups don't last. This one does.</h2>
+      <p class="sub">Games overwrite your settings. Windows updates undo your tweaks.<br>
+         A one-time tune is undone within weeks &mdash; and you're back where you started.</p>
+    </div>
+
+    <div class="vs">
+      <div class="them">
+        <h4>A normal tune-up</h4>
+        <ul>
+          <li>Settings applied once, by hand</li>
+          <li>The next game patch overwrites them</li>
+          <li>Windows Update resets what it likes</li>
+          <li>Nobody notices until frames drop again</li>
+          <li>You pay again, or you live with it</li>
+        </ul>
+      </div>
+      <div class="us">
+        <h4>Gold tier &mdash; with the watchdog</h4>
+        <ul>
+          <li>Settings restored automatically when a game overwrites them</li>
+          <li>Game priority raised the moment you launch</li>
+          <li>Windows Update held off while you play, resumed after</li>
+          <li>Background apps killed before they cost you frames</li>
+          <li>Faults reported to me &mdash; often before you notice</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proof">
+      <strong>This isn't theory.</strong> On my own machine, Call of Duty overwrote my display mode,
+      shadow settings and Reflex configuration <strong>four separate times</strong> in a single week.
+      A one-time tune would have been undone four times over. The watchdog put them back every time,
+      automatically, with no input from me.
+    </div>
+
+    <div class="proof" style="margin-top:14px">
+      <strong>Companies already pay for this.</strong> Businesses spend thousands a year on software
+      that watches their computers and warns IT before something breaks. Nobody sells that to gamers.
+      That's what Gold is &mdash; and if your drive starts failing,
+      <strong>I'll know before you do, while your files are still recoverable.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What catching it early actually looks like</h2>
+      <p class="sub">A real example, from December 2026.</p>
+    </div>
+
+    <div class="caught">
+      <div class="caught-row">
+        <span class="lbl">Windows said</span>
+        <span class="val ok">&ldquo;Healthy&rdquo;</span>
+      </div>
+      <div class="caught-row">
+        <span class="lbl">The monitor said</span>
+        <span class="val bad">2,000 read failures in 24 hours &mdash; all on one drive</span>
+      </div>
+      <div class="caught-row">
+        <span class="lbl">Hours later, Windows said</span>
+        <span class="val warn">&ldquo;Warning&rdquo;</span>
+      </div>
+    </div>
+
+    <p class="caught-note">
+      That gap is the whole point. Windows only warns you once a drive is already failing.
+      The errors that come <em>first</em> are the ones worth watching &mdash; and that drive
+      held 791&nbsp;GB that hadn't been backed up.
+      <strong>Finding out early is the difference between a $250 job and a $450 one &mdash;
+      or between getting your files back and not.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The questions people actually ask</h2>
+    </div>
+
+    <div class="qa">
+      <div class="q">Will the monitor get me banned from a game?</div>
+      <div class="a">No. It never touches game files, game memory or anything anti-cheat
+        looks at. It reads Windows' own health numbers &mdash; drive status, temperatures,
+        free space, error logs. Nothing more.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Does it read my files?</div>
+      <div class="a">No, and you don't have to take my word for it. There is no code in it
+        that opens a document, a photo, your browser history or anything you've saved.
+        <strong>I'll send you the file before I install it and you can read the whole thing</strong>
+        &mdash; it's plain text with comments explaining each part.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">How do I get rid of it?</div>
+      <div class="a">One command removes it completely and puts back every setting it changed.
+        No account to cancel, no subscription trap.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">How do I know you won't break something?</div>
+      <div class="a">Every setting gets backed up before it's changed, and you get a written
+        list of everything I touched. Anything I do can be undone &mdash; and you're watching
+        the screen the whole time.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">What if you can't fix it?</div>
+      <div class="a">Then you don't pay. If your hardware is simply the limit, I'll tell you
+        that instead of taking your money &mdash; sometimes the honest answer is
+        &ldquo;this isn't worth spending on.&rdquo;</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Why are you cheaper than a shop?</div>
+      <div class="a">No storefront. I'm not paying rent, so you're not either.</div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Do you need my PC in person?</div>
+      <div class="a">Almost never. Most work is remote while you watch. The one exception is
+        BIOS changes &mdash; those I walk you through on a call, usually about twenty minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVERYTHING I DO ============ -->
+<section id="everything" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything I do</h2>
+      <p class="sub">One list, plain English. Free diagnosis on all of it &mdash;
+        and if I can't fix it, you don't pay.</p>
+    </div>
+
+    <div class="ev-grid">
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#9889;</span>
+          <span class="ev-name">Gaming PCs</span></div>
+        <p>Frame drops, stutter, input lag, crashes mid-match. Usually it's settings,
+          not your hardware &mdash; and I'll tell you honestly which one it is.</p>
+        <span class="ev-price">from $80</span>
+      </div>
+
+      <div class="ev-card urgent">
+        <div class="ev-top"><span class="ev-ico">&#128274;</span>
+          <span class="ev-name">&ldquo;Secure Boot required&rdquo;</span></div>
+        <p>The error locking you out of Call&nbsp;of&nbsp;Duty, Warzone, Black&nbsp;Ops&nbsp;7,
+          Battlefield&nbsp;6 or Valorant. I fix it on a call &mdash; and I check your PC is
+          ready <em>before</em> changing anything, so you don't end up unable to boot.</p>
+        <span class="ev-price">$79</span>
+      </div>
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#128190;</span>
+          <span class="ev-name">Data recovery</span></div>
+        <p>Drive died, drive won't show up, files deleted. I image the drive first and
+          work from the copy &mdash; your original is never put at risk.</p>
+        <span class="ev-price">$250 &ndash; $450</span>
+      </div>
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#128012;</span>
+          <span class="ev-name">Virus &amp; malware removal</span></div>
+        <p>Pop-ups, browser hijacks, something that shouldn't be there. Cleaned out
+          properly, not just hidden.</p>
+        <span class="ev-price">$80</span>
+      </div>
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#128034;</span>
+          <span class="ev-name">Slow computers</span></div>
+        <p>Takes forever to start, everything lags. Often fixable without spending a
+          penny on parts &mdash; and I'll say so if it isn't.</p>
+        <span class="ev-price">$80</span>
+      </div>
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#128246;</span>
+          <span class="ev-name">Wi-Fi &amp; network problems</span></div>
+        <p>Lag spikes, dropouts, bad connection. I measure where the fault actually is
+          &mdash; your PC, your router, or your provider &mdash; instead of guessing.</p>
+        <span class="ev-price">$80</span>
+      </div>
+
+      <div class="ev-card">
+        <div class="ev-top"><span class="ev-ico">&#128187;</span>
+          <span class="ev-name">New PC setup &amp; transfers</span></div>
+        <p>Moving everything off an old machine, or getting a new one set up properly
+          from the start.</p>
+        <span class="ev-price">from $80</span>
+      </div>
+
+      <div class="ev-card feature">
+        <div class="ev-top"><span class="ev-ico">&#129302;</span>
+          <span class="ev-name">Your own private AI</span></div>
+        <p>AI assistants and bots that actually <em>do</em> things, not just chat.
+          Runs on <em>your</em> machine &mdash; no subscription, works without internet,
+          and nothing you type ever leaves your computer.</p>
+        <p>Also: a bot you message from your phone to check on your PC while you're out,
+          monitoring that texts you when something changes, and automating the repetitive
+          work you do every week.</p>
+        <p class="ev-fine">I'll tell you straight when it isn't worth doing &mdash;
+          and exactly what it can and can't be trusted with.</p>
+        <span class="ev-price">$600</span>
+      </div>
+
+      <div class="ev-card feature">
+        <div class="ev-top"><span class="ev-ico">&#128065;</span>
+          <span class="ev-name">The monitor &mdash; what makes me different</span></div>
+        <p><strong>Works with any game</strong> &mdash; Call of Duty, Fortnite, Apex,
+          Valorant, Rust, Battlefield, whatever you play. It watches Windows itself,
+          so it doesn't care what you launch.</p>
+        <p>It puts your settings back when a patch wipes them, keeps Windows Update out
+          of your matches, and watches your drive health.
+          <strong>If your drive starts failing, it tells me &mdash; and I tell you, while
+          your files are still recoverable.</strong></p>
+        <p class="ev-fine">Not an overlay. Doesn't touch game files. Won't get you banned
+          &mdash; it reads Windows' own health numbers and nothing else. You can read every
+          line before it's installed, and one command removes it completely.</p>
+        <span class="ev-price">$199 setup &middot; or $19&ndash;39/mo</span>
+      </div>
+
+    </div>
+
+    <p class="ev-foot">
+      Based in <strong>Irving &amp; DFW</strong> &mdash; and almost everything is done
+      remotely, so it doesn't matter where you are.
+      <strong>I answer evenings and weekends</strong>, which is when things usually break.
+    </p>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p class="sub">Most jobs never need anyone to physically touch your machine.</p>
+    </div>
+    <div class="how">
+      <div class="step"><h4>Message me</h4><p>Tell me what's happening. Costs nothing to ask.</p></div>
+      <div class="step"><h4>One quick install</h4><p>I walk you through a remote tool. Takes two minutes.</p></div>
+      <div class="step"><h4>Free diagnosis</h4><p>A straight answer and a fixed price. No obligation.</p></div>
+      <div class="step"><h4>I fix it</h4><p>You watch the whole thing and can disconnect me any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get a free diagnosis</h2>
+    <p class="sub">Text or email me what's wrong — I'll tell you what it takes to fix it.<br><span style="font-size:.9em">Fastest by message. Happy to jump on a call when a job needs it.</span></p>
+    <p class="contact">hdbuchler5@pm.me</p>
+    <p class="sub">Irving &amp; DFW and surrounding area — plus remote, anywhere</p>
+
+    <div class="cta-row">
+      <a class="btn btn-main" href="mailto:hdbuchler5@pm.me?subject=PC%20help%20request">Message me</a>
+    </div>
+
+    <p class="sub" style="margin-top:34px;font-size:14px">
+      <strong>How paying works:</strong> nothing up front. I look at the problem for
+      free, tell you what it costs, and only once you say go ahead do I send you a
+      payment link. Card or PayPal &mdash; you don't need an account, and you don't
+      have to install anything. Flat price, quoted before I start, and it doesn't
+      change afterwards.</p>
+
+    <p class="fine">
+      Flat pricing, quoted before any work begins. No fix, no charge.<br>
+      I'll always tell you when a repair isn't worth the money.<br>
+      Nothing is installed or changed without your say-so.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
